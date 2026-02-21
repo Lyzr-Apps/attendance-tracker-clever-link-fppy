@@ -1,0 +1,120 @@
+{
+  "agent_name": "Attendance Analytics Agent",
+  "agent_id": "699964be0fc64800c899bc58",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string",
+                "description": "Brief overview of the analysis"
+              },
+              "report": {
+                "type": "string",
+                "description": "Detailed report content with formatted text"
+              },
+              "metrics": {
+                "type": "object",
+                "properties": {
+                  "total_employees": {
+                    "type": "number",
+                    "description": "Total number of employees analyzed"
+                  },
+                  "average_attendance_rate": {
+                    "type": "string",
+                    "description": "Average attendance rate as a percentage string"
+                  },
+                  "total_present": {
+                    "type": "number",
+                    "description": "Total present count across all records"
+                  },
+                  "total_absent": {
+                    "type": "number",
+                    "description": "Total absent count across all records"
+                  },
+                  "total_late": {
+                    "type": "number",
+                    "description": "Total late/tardy count across all records"
+                  }
+                },
+                "required": [
+                  "total_employees",
+                  "average_attendance_rate",
+                  "total_present",
+                  "total_absent",
+                  "total_late"
+                ],
+                "additionalProperties": false
+              },
+              "patterns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "Pattern type such as absenteeism, tardiness, or perfect_attendance"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Description of the identified pattern"
+                    },
+                    "affected_employees": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "List of employee names affected by this pattern"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "description",
+                    "affected_employees"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "recommendations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "List of actionable recommendations based on the analysis"
+              }
+            },
+            "required": [
+              "summary",
+              "report",
+              "metrics",
+              "patterns",
+              "recommendations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "field_mappings": {
+    "summary": "result.response.result.summary",
+    "report": "result.response.result.report",
+    "metrics": "result.response.result.metrics",
+    "patterns": "result.response.result.patterns",
+    "recommendations": "result.response.result.recommendations"
+  }
+}

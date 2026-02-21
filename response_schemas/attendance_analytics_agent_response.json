@@ -1,0 +1,58 @@
+{
+  "agent_name": "Attendance Analytics Agent",
+  "agent_id": "699964be0fc64800c899bc58",
+  "description": "Analyzes attendance records provided in context, identifies patterns such as absenteeism, tardiness, and perfect attendance streaks, generates summary reports with statistics, and answers natural-language questions about attendance data",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "summary": "string",
+      "report": "string",
+      "metrics": {
+        "total_employees": "number",
+        "average_attendance_rate": "string",
+        "total_present": "number",
+        "total_absent": "number",
+        "total_late": "number"
+      },
+      "patterns": [
+        {
+          "type": "string",
+          "description": "string",
+          "affected_employees": [
+            "string"
+          ]
+        }
+      ],
+      "recommendations": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "summary": "Brief overview of the analysis",
+      "report": "Detailed report content with formatted text",
+      "metrics": {
+        "total_employees": 0,
+        "average_attendance_rate": "Average attendance rate as a percentage string",
+        "total_present": 0,
+        "total_absent": 0,
+        "total_late": 0
+      },
+      "patterns": [
+        {
+          "type": "Pattern type such as absenteeism, tardiness, or perfect_attendance",
+          "description": "Description of the identified pattern",
+          "affected_employees": [
+            "sample string"
+          ]
+        }
+      ],
+      "recommendations": [
+        "sample string"
+      ]
+    }
+  }
+}

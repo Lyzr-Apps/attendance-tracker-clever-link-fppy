@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Query / Attendance Data",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "attendance_analytics_agent",
+      "type": "Agent",
+      "label": "Attendance Analytics Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Analytics Report Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "attendance_analytics_agent"
+    },
+    {
+      "source": "attendance_analytics_agent",
+      "target": "output_node"
+    }
+  ]
+}
